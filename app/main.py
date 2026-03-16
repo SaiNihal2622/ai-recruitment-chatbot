@@ -8,12 +8,17 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Create database tables
-from app.database import models
-Base.metadata.create_all(bind=engine)
-print("Database initialized: Tables created if not existing.")
+from contextlib import asynccontextmanager
 
-app = FastAPI(title="AI Recruitment Assistant API")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Create database tables on startup
+    from app.database import models
+    Base.metadata.create_all(bind=engine)
+    print("Database initialized: Tables created if not existing.")
+    yield
+
+app = FastAPI(title="AI Recruitment Assistant API", lifespan=lifespan)
 
 # Configure CORS
 app.add_middleware(
