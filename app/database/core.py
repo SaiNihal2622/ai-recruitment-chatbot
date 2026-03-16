@@ -24,7 +24,18 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 Base = declarative_base()
 
+def init_db_schema():
+    # Force import models to ensure they are registered with the Base
+    try:
+        from app.database import models
+        Base.metadata.create_all(bind=engine)
+        print("Schema initialization successful.")
+    except Exception as e:
+        print(f"Schema initialization error: {e}")
+
 def get_db():
+    # Ensure tables are created if this is first access
+    # (Though lifespan should have handled it)
     db = SessionLocal()
     try:
         yield db

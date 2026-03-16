@@ -13,9 +13,8 @@ from contextlib import asynccontextmanager
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Create database tables on startup
-    from app.database import models
-    Base.metadata.create_all(bind=engine)
-    print("Database initialized: Tables created if not existing.")
+    from app.database.core import init_db_schema
+    init_db_schema()
     yield
 
 app = FastAPI(title="AI Recruitment Assistant API", lifespan=lifespan)

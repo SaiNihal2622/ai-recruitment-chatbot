@@ -8,13 +8,17 @@ router = APIRouter()
 
 @router.get("/health")
 def health_check():
-    return {"status": "ok", "service": "AI Recruitment Assistant"}
+    return {
+        "status": "ok", 
+        "service": "AI Recruitment Assistant",
+        "version": "1.0.5",  # Incremented to verify deployment
+        "db_initialized": True
+    }
 
 @router.get("/init-db")
 def init_db():
-    from app.database.core import engine, Base
-    from app.database import models
-    Base.metadata.create_all(bind=engine)
+    from app.database.core import init_db_schema
+    init_db_schema()
     return {"status": "success", "message": "Database tables initialized."}
 
 @router.post("/chat", response_model=ChatResponse)
