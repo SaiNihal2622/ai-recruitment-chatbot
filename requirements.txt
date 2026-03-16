@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+langchain
+langchain-google-genai
+langchain-openai
+python-dotenv
+sqlalchemy
+pdfplumber
+python-multipart
+pydantic

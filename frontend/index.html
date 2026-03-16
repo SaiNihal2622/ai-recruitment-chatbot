@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recruitment Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>RecruitAI</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-briefcase"></i> Job Roles</h3>
+                    <ul>
+                        <li>Senior AI Developer</li>
+                        <li>Frontend Engineer</li>
+                        <li>Product Manager</li>
+                    </ul>
+                </div>
+
+                <div class="upload-section">
+                    <h3><i class="fa-solid fa-file-pdf"></i> Upload Resume</h3>
+                    <p>Share your resume to get matched with roles instantly.</p>
+                    <label for="resume-upload" class="upload-btn">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Choose File
+                    </label>
+                    <input type="file" id="resume-upload" accept=".pdf,.docx" hidden>
+                    <div id="upload-status" class="upload-status"></div>
+                </div>
+
+                <div class="jd-section">
+                    <h3><i class="fa-solid fa-file-lines"></i> Job Matching</h3>
+                    <p>Paste a Job Description to get a match score and suggestions.</p>
+                    <textarea id="jd-input" placeholder="Paste Job Description here..." class="jd-textarea"></textarea>
+                    <button id="match-btn" class="match-btn">
+                        <i class="fa-solid fa-bullseye"></i> Match Resume
+                    </button>
+                    <div id="jd-status" class="upload-status"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <header class="chat-header">
+                <div class="agent-info">
+                    <div class="avatar online">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div class="agent-details">
+                        <h2>Recruitment Assistant</h2>
+                        <span class="status">Online | Ready to help</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat-window" id="chat-window">
+                <!-- Welcome Message -->
+                <div class="message system-msg">
+                    <div class="msg-bubble">
+                        <p>👋 Hello! I'm your AI Recruitment Assistant. I can help you find the right role, answer questions about our company, or process your resume. How can I assist you today?</p>
+                    </div>
+                </div>
+                <!-- Chat messages will be appended here dynamically -->
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            <div class="chat-input-container">
+                <form id="chat-form" class="chat-form">
+                    <input type="text" id="chat-input" placeholder="Type your message here..." autocomplete="off" required>
+                    <button type="submit" id="send-btn" class="send-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
