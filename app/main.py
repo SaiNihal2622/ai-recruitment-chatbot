@@ -19,6 +19,10 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="AI Recruitment Assistant API", lifespan=lifespan)
 
+@app.get("/")
+async def root():
+    return {"message": "AI Recruitment Assistant Live", "version": "1.0.6"}
+
 # Configure CORS
 app.add_middleware(
     CORSMiddleware,
